@@ -1,0 +1,3 @@
+import ThreeCopyPhysicalEntropy04
+import ThreeCopyPhysicalEntropy06
+import ThreeCopyPhysicalEntropy08

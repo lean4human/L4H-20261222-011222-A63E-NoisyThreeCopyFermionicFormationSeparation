@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "independent optimizations give a non-Gaussian advantage",
+      "id": "noisyseparation",
+      "lean_fragment": "threeCopyFormation (2 / 5) < threeCopyGaussianFormation (2 / 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de8b83fd24a2326de54318bdd752c2b644622497",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target compares the two finite reduced roofs at the three sampled values. The accompanying correspondence specifies the local averages that turn every feasible ensemble of reduced seeds into an ensemble of the exact physical sector density at the same cost.",
+      "credit": "Gerardo Adesso supplied the samples and the Gaussian determinant condition. Salek, Negari, Smith, Eisert and Leung supply the balanced family and spectator reduction used in setting the comparison.",
+      "motivation": "The source reports three numerical gaps. The target asks for an exact verification of strictness at the reported samples.",
+      "statement": "For each $s\\in\\{2/5,3/5,4/5\\}$, $E_F(\\rho_3(s))<G_F(\\rho_3(s))$.",
+      "title": "Strict formation entanglement gap for three noisy balanced fermion pairs"
+    },
+    "zh": {
+      "contribution": "Lean 目标比较三个样本处的两个有限约化凸顶。对应说明给出两个局部平均操作，把每个可行的约化种子系综变成精确扇区密度矩阵的系综，并保持代价。",
+      "credit": "样本与高斯行列式条件来自 Gerardo Adesso。平衡族和旁观模式约化参照 Salek、Negari、Smith、Eisert 和 Leung。",
+      "motivation": "原文给出三个样本的数值差距。本目标要求精确核验这些样本处的差距是否严格为正。",
+      "statement": "对每个 $s\\in\\{2/5,3/5,4/5\\}$，均有 $E_F(\\rho_3(s))<G_F(\\rho_3(s))$。",
+      "title": "三份有噪声平衡费米子对的形成纠缠严格差距"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-011222-A63E-NoisyThreeCopyFermionicFormationSeparation",
+  "review_scope": {
+    "boundary_cases": "The sample parameters have full-rank states. Zero branch weights and vanishing Schmidt eigenvalues are allowed.",
+    "correspondence": {
+      "conclusion": "For each $s\\in\\{2/5,3/5,4/5\\}$, $E_F(\\rho_3(s))<G_F(\\rho_3(s))$.",
+      "correspondence": "In even total parity order, write the two local bases as $E=(00,11)$ and $O=(01,10)$. For $A_j$ and $B_j$ such that $Q_j=A_j\\otimes B_j$, the off-diagonal local blocks of $A_j$ are $i\\sigma_j,-i\\sigma_j$ and those of $B_j$ are $\\sigma_j,\\sigma_j$. Set $J=iY$ and let $K_+$ and $K_-$ be the two Lean Pauli blocks. The physical even amplitude is block diagonal with blocks $K_+J$ and $-iK_-J$. This is an isometry onto the even amplitude space by Pauli trace orthogonality. Thus its marginal has exactly the Lean Gram spectra. The Gaussian occupation determinant sum is $\\det K_+-\\det K_-=m_0n_0-\\sum_{j=1}^3m_jn_j$, as $\\det J=1$. Conjugation by a local unused Majorana gives the odd case at the same cost. Measuring and removing the two local spectators, and appending them in definite occupation states for the reverse direction, identifies the physical six-mode and active four-mode costs for both roofs. A local unused Majorana interchanges the two normalized total-parity sectors at the same cost. In one normalized total-parity sector, let $Q_1,Q_2,Q_3$ denote the three commuting correlation involutions. For each joint sign vector, the joint eigenspace in this sector is a line. With $p=(1+s)/2$ and $q=(1-s)/2$, a line with $k$ positive signs has target weight $p^k q^{3-k}$. The pure-state coordinates are the two groups of four normalized sign amplitudes. The four entries of threeCopyTargetMass are the total weights with zero, two, three and one positive signs, respectively. Average each seed projector over the eight products of the $Q_i$. Character orthogonality cancels every off-diagonal entry in the sign basis. Then average over the six simultaneous permutations of the three correlated axes in the two laboratories. Extend each permutation by multiplying the fourth Majorana axis in each laboratory by the permutation sign. These local oriented changes preserve the sector and permute the correlation involutions. After both averages, each sign line of a class has the seed mass of that class divided by its multiplicity. Hence the ensemble barycenter with the four prescribed mean masses is exactly the normalized physical sector density. Conversely, reading the four class traces of any physical ensemble gives the four prescribed mean masses. The two averages are finite mixtures of product unitaries that preserve the parity sector, the Schmidt spectrum of each branch, and pure Gaussianity. Therefore the same argument identifies the attainable costs for both roofs. The Gaussian determinant condition in these coordinates is $m_0n_0=\\sum_{j=1}^3m_jn_j$. The two local parity amplitude blocks have coefficients $(m_j+n_j)/2$ and $(m_j-n_j)/2$ in the Pauli basis, so their squared singular values give the four Schmidt probabilities used by Lean. More explicitly, with $\\Pi_\\varepsilon$ the active parity projector, the normalized sector is $D_\\varepsilon(s)=\\Pi_\\varepsilon\\prod_i(I+sQ_i)/8$. Under the two averages each seed of weight $w$ becomes 48 branches of weight $w/48$. For sign vectors $\\tau,\\tau'$, the first average multiplies the corresponding matrix entry by $\\prod_i(1+\\tau_i\\tau'_i)/2$, with one factor $(1+\\tau_i\\tau'_i)/2$ per sign. The second average gives each sign line of a class exactly the total mass of the class divided by its multiplicity. Hence those 48 branches, averaged over the original input weights, reproduce the density $D_\\varepsilon(s)$ exactly. The single-seed rank-one example illustrates why this averaging is needed. For the normalized six-mode sector, spectator occupations $j,k$ occur with conditional weight $1/4$ and leave the active sector of sign $\\varepsilon(-1)^{j+k}$. The appending and occupation-measurement arguments identify the corresponding infima with the common active value.",
+      "definitions": "Eight complex sign amplitudes per definite parity sector and four sign-count masses. The two Pauli blocks give the Schmidt eigenvalues. A bilinear determinant condition selects the Gaussian branches.",
+      "hypotheses": "Use the fermionic product $\\rho_m(s)=\\tau_s^{\\otimes m}$, where $\\tau_s=(I-is\\gamma_2\\gamma_3)/4$ and $0\\le s\\le1$. Group Alice's modes before Bob's modes with the signs forced by the canonical anticommutation relations. The physical roof $E_F$ minimizes the average base-two von Neumann entropy of Alice's marginal over pure branches of definite total parity. The Gaussian roof $G_F$ also requires all branches to be pure fermionic Gaussian states.",
+      "reviewer": "site-review-Xih2gBpBSPEVKOQ2plxQCbQ00-SmJxC-4uclW7OtEZs",
+      "scope": "The selected three-copy argument on the physical bipartite cut, with the cited smaller-copy prerequisite.",
+      "source_statement": "The source numerically reports a positive Gaussian minus physical formation gap at each of the three stated sample parameters."
+    },
+    "dependencies": "The fixed Adesso and Salek editions give the CAR and parity conventions. The Lean file imports Mathlib.",
+    "domains": "Complex finite amplitudes and real ensemble weights. Natural finite ensemble sizes.",
+    "nonvacuity": "Both classes have explicit finite ensembles of the target mass vector. The simultaneous sign eigenvectors are Gaussian and realize each coordinate probability.",
+    "preparer": "site-publication-de8b83fd24a2326de54318bdd752c2b644622497",
+    "reviewer": "site-review-Xih2gBpBSPEVKOQ2plxQCbQ00-SmJxC-4uclW7OtEZs",
+    "source_sha256": "80cca864a56172b2b5ba1df91e3946669bea7a532c14122909cebc4b90276ed6",
+    "target_digest": "cd384cf2aa4227436b27d621adda654f3fdd67cbfcfbfd028fe6c1446b798306"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gerardo Adesso"
+    ],
+    "locator": "Supplement section S5, printed page S6, three-copy sentence, the three noisy samples",
+    "path": "README.md",
+    "prior_credit": "Gerardo Adesso supplied the samples and the Gaussian determinant condition. Salek, Negari, Smith, Eisert and Leung supply the balanced family and spectator reduction used in setting the comparison.",
+    "revision": "de8b83fd24a2326de54318bdd752c2b644622497",
+    "sha256": "80cca864a56172b2b5ba1df91e3946669bea7a532c14122909cebc4b90276ed6"
+  },
+  "source_digest": "80cca864a56172b2b5ba1df91e3946669bea7a532c14122909cebc4b90276ed6",
+  "sources": {
+    "README.md": {
+      "sha256": "80cca864a56172b2b5ba1df91e3946669bea7a532c14122909cebc4b90276ed6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\n\nopen scoped BigOperators\n\n/-- Amplitudes in the two chirality blocks of the joint Majorana sign basis.\nThe sector is normalized and has fixed total parity. -/\nstructure ThreeCopySeed where\n  left : Fin 4 → ℂ\n  right : Fin 4 → ℂ\n\ndef threeCopyMass (z : ThreeCopySeed) : Fin 4 → ℝ :=\n  ![Complex.normSq (z.left 0),\n    ∑ j : Fin 3, Complex.normSq (z.left j.succ),\n    Complex.normSq (z.right 0),\n    ∑ j : Fin 3, Complex.normSq (z.right j.succ)]\n\ndef threeCopyUnit (z : ThreeCopySeed) : Prop :=\n  ∑ j, threeCopyMass z j = 1\n\n/-- The determinant lock for the even pure Gaussian spinors in this basis. -/\ndef threeCopyGaussian (z : ThreeCopySeed) : Prop :=\n  z.left 0 * z.right 0 = ∑ j : Fin 3, z.left j.succ * z.right j.succ\n\ndef threeCopyPauliCombination (z : Fin 4 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  fun i j =>\n    if i = 0 then\n      if j = 0 then z 0 + z 3 else z 1 - Complex.I * z 2\n    else\n      if j = 0 then z 1 + Complex.I * z 2 else z 0 - z 3\n\nnoncomputable def threeCopyBlock (z : ThreeCopySeed) (add : Bool) : Matrix (Fin 2) (Fin 2) ℂ :=\n  threeCopyPauliCombination fun j => (z.left j + (if add then z.right j else -z.right j)) / 2\n\nnoncomputable def formationEntropyTerm (x : ℝ) : ℝ :=\n  -(x * Real.log x) / Real.log 2\n\n/-- Each block has two squared Schmidt values, counted with multiplicity.\nMathlib's real logarithm at zero gives the continuous zero term. -/\nnoncomputable def threeCopyPureCost (z : ThreeCopySeed) : ℝ :=\n  (∑ j, formationEntropyTerm\n    ((Matrix.isHermitian_mul_conjTranspose_self (threeCopyBlock z true)).eigenvalues j)) +\n  (∑ j, formationEntropyTerm\n    ((Matrix.isHermitian_mul_conjTranspose_self (threeCopyBlock z false)).eigenvalues j))\n\nnoncomputable def threeCopyTargetMass (s : ℝ) : Fin 4 → ℝ :=\n  let p := (1 + s) / 2\n  let q := (1 - s) / 2\n  ![q ^ 3, 3 * p ^ 2 * q, p ^ 3, 3 * p * q ^ 2]\n\n/-- Finite jointly twirled ensembles with a prescribed four-mass barycenter. -/\ndef threeCopyCosts (s : ℝ) (gaussian : Bool) : Set ℝ :=\n  { x | ∃ (n : ℕ) (weight : Fin n → ℝ) (seed : Fin n → ThreeCopySeed),\n    (∀ j, 0 ≤ weight j) ∧\n    (∑ j, weight j) = 1 ∧\n    (∀ j, threeCopyUnit (seed j)) ∧\n    (gaussian = true → ∀ j, threeCopyGaussian (seed j)) ∧\n    (∀ k, (∑ j, weight j * threeCopyMass (seed j) k) = threeCopyTargetMass s k) ∧\n    x = ∑ j, weight j * threeCopyPureCost (seed j) }\n\nnoncomputable def threeCopyFormation (s : ℝ) : ℝ :=\n  sInf (threeCopyCosts s false)\n\nnoncomputable def threeCopyGaussianFormation (s : ℝ) : ℝ :=\n  sInf (threeCopyCosts s true)\n\ndef wishpool_target_prop : Prop :=\n  threeCopyFormation (2 / 5) < threeCopyGaussianFormation (2 / 5) ∧\n  threeCopyFormation (3 / 5) < threeCopyGaussianFormation (3 / 5) ∧\n  threeCopyFormation (4 / 5) < threeCopyGaussianFormation (4 / 5)\n",
+    "state": "preparing",
+    "target_digest": "cd384cf2aa4227436b27d621adda654f3fdd67cbfcfbfd028fe6c1446b798306"
+  },
+  "target_id": "proposition"
+}

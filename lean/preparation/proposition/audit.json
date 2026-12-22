@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero Schmidt probabilities contribute zero and zero ensemble weights are allowed. All sample parameters are strictly interior.",
+      "clause": "noisyseparation",
+      "conclusion": "The strict infimum comparisons test the signs of the reported gaps. Their decimal numerical magnitudes enter no exact identity.",
+      "definitions": "Pauli orthogonality gives the isometry from two complex four-vectors to the parity blocks. The squared singular values sum to the unit mass. Subtracting the two Pauli determinants gives precisely the bilinear Gaussian constraint.",
+      "dependencies": "Averaging products of the three involutions removes off-diagonals. Simultaneous permutations make weights uniform within each sign class. Orientation correction on the unused axis preserves parity and Gaussianity. These finite local operations preserve every branch cost and give the required four-mass converse.",
+      "hypotheses": "The sample state uses a fermionic product, definite total parity and entropy in bits. Only the Gaussian cost set imposes the determinant restriction.",
+      "nonvacuity": "Coordinate unit seeds give Gaussian joint sign eigenvectors. Their probabilities with the given binomial multiplicities sum to one.",
+      "quantifiers": "All three rational samples are explicit conjuncts with the same costs in each comparison.",
+      "scope_and_credit": "Adesso S5 marks the evidence numerical. The target asks for certification and does not claim that the original optimization proves strictness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "284bd575c944b68fe8cdf6ded68a875cbf274bfdcd931e9bbac882f4377eae74",
+  "repository": "lean4human/L4H-20261222-011222-A63E-NoisyThreeCopyFermionicFormationSeparation",
+  "reviewer_operation": "site-review-Xih2gBpBSPEVKOQ2plxQCbQ00-SmJxC-4uclW7OtEZs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pauli orthogonality gives the isometry from two complex four-vectors to the parity blocks. The squared singular values sum to the unit mass. Subtracting the two Pauli determinants gives precisely the bilinear Gaussian constraint. The sample state uses a fermionic product, definite total parity and entropy in bits. Only the Gaussian cost set imposes the determinant restriction. The strict infimum comparisons test the signs of the reported gaps. Their decimal numerical magnitudes enter no exact identity. Averaging products of the three involutions removes off-diagonals. Simultaneous permutations make weights uniform within each sign class. Orientation correction on the unused axis preserves parity and Gaussianity. These finite local operations preserve every branch cost and give the required four-mass converse.",
+  "source_digest": "80cca864a56172b2b5ba1df91e3946669bea7a532c14122909cebc4b90276ed6",
+  "target_id": "proposition"
+}

@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-011222-A63E-NoisyThreeCopyFermionicFormationSeparation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cd384cf2aa4227436b27d621adda654f3fdd67cbfcfbfd028fe6c1446b798306",
+      "source": {
+        "revision": "de8b83fd24a2326de54318bdd752c2b644622497",
+        "path": "README.md",
+        "sha256": "80cca864a56172b2b5ba1df91e3946669bea7a532c14122909cebc4b90276ed6",
+        "authors": [
+          "Gerardo Adesso"
+        ],
+        "locator": "Supplement section S5, printed page S6, three-copy sentence, the three noisy samples",
+        "prior_credit": "Gerardo Adesso supplied the samples and the Gaussian determinant condition. Salek, Negari, Smith, Eisert and Leung supply the balanced family and spectator reduction used in setting the comparison."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $s\\in\\{2/5,3/5,4/5\\}$, $E_F(\\rho_3(s))<G_F(\\rho_3(s))$.",
+          "title": "Strict formation entanglement gap for three noisy balanced fermion pairs",
+          "value": "The source reports three numerical gaps. The target asks for an exact verification of strictness at the reported samples."
+        },
+        "zh": {
+          "statement": "对每个 $s\\in\\{2/5,3/5,4/5\\}$，均有 $E_F(\\rho_3(s))<G_F(\\rho_3(s))$。",
+          "title": "三份有噪声平衡费米子对的形成纠缠严格差距",
+          "value": "原文给出三个样本的数值差距。本目标要求精确核验这些样本处的差距是否严格为正。"
+        }
+      }
+    }
+  }
 }
